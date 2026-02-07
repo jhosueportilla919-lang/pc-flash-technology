@@ -1,0 +1,8 @@
+.video-flash {
+    width: 100%;
+    height: 450px; /* Altura de banner profesional */
+    object-fit: cover; /* Esto evita que el video se estire feo */
+    display: block;
+    filter: brightness(0.8); /* Le da un toque más elegante */
+    border-radius: 10px;
+}

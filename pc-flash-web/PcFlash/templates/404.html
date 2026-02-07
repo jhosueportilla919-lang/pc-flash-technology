@@ -1,0 +1,29 @@
+{% extends 'base/esquema.html' %}
+
+{% block content %}
+<section style="height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: white; text-align: center; padding: 20px;">
+    
+    <h1 style="font-size: 8rem; margin: 0; color: #ff00ff; text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;">404</h1>
+    
+    <h2 style="color: #00d4ff; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px;">
+        Error de Sistema: Coordenadas no encontradas
+    </h2>
+    
+    <p style="color: #888; max-width: 500px; line-height: 1.6; margin-bottom: 30px;">
+        Lo sentimos, el componente o la página que buscas ha sido desconectada o movida a otro servidor en el ciberespacio.
+    </p>
+
+    <a href="{% url 'index' %}" style="padding: 15px 30px; border: 2px solid #00d4ff; color: #00d4ff; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);">
+        REINICIAR Y VOLVER AL INICIO
+    </a>
+
+</section>
+
+<style>
+    a:hover {
+        background: #00d4ff;
+        color: #000;
+        box-shadow: 0 0 30px #00d4ff;
+    }
+</style>
+{% endblock %}

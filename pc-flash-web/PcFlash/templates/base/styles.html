@@ -1,0 +1,171 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Flash | High Performance Tech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-red: #ff1a1a;
+            --dark-red: #8b0000;
+            --accent-red: #ff4d4d;
+            --glow-red: rgba(255, 26, 26, 0.6);
+            --bg-dark: #020202;
+            --card-bg: rgba(15, 15, 15, 0.8);
+            --text-main: #ffffff;
+            --text-dim: #888888;
+            --border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ===== BASE & SMOOTHING ===== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex; flex-direction: column;
+            /* Fondo Animado de Gradiente */
+            background: radial-gradient(circle at 50% -20%, #2a0000 0%, #020202 60%);
+        }
+
+        /* ===== EFECTO DE REJILLA TECH ===== */
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== FRANJAS LATERALES DE FIBRA DE CARBONO ===== */
+        .side-bar {
+            position: fixed; top: 0; width: 40px; height: 100vh;
+            background: #000; border-color: var(--dark-red); border-style: solid;
+            z-index: 1000; transition: 0.3s;
+        }
+        .side-left { left: 0; border-right-width: 2px; box-shadow: 10px 0 30px rgba(0,0,0,1); }
+        .side-right { right: 0; border-left-width: 2px; box-shadow: -10px 0 30px rgba(0,0,0,1); }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        main {
+            flex: 1 0 auto; position: relative; z-index: 10;
+            padding: 60px 80px;
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== TEXTOS IMPACTANTES ===== */
+        .orbitron { font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 4px; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 40%, var(--primary-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        /* ===== HERO: EL GANCHO VISUAL ===== */
+        .hero {
+            padding: 100px 0; text-align: center;
+            position: relative;
+        }
+
+        .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; margin-bottom: 20px; }
+        .hero p { color: var(--text-dim); font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; }
+
+        /* ===== CARDS PRO (GLASSMORPHISM) ===== */
+        .cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px; max-width: 1400px; margin: auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px; border-radius: 20px;
+            transition: 0.4s all ease;
+            position: relative; overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary-red);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 26, 26, 0.2);
+        }
+
+        /* Efecto de luz interna en la card */
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.05), transparent);
+            pointer-events: none;
+        }
+
+        /* ===== BOTÓN FLASH V2 ===== */
+        .btn-flash {
+            background: var(--primary-red);
+            color: white; padding: 18px 45px;
+            border-radius: 50px; font-weight: 700;
+            text-decoration: none; display: inline-block;
+            box-shadow: 0 10px 25px var(--glow-red);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative; overflow: hidden;
+        }
+
+        /* Rayo de luz pasando por el botón */
+        .btn-flash::after {
+            content: ""; position: absolute; top: -50%; left: -60%;
+            width: 50px; height: 200%; background: rgba(255,255,255,0.3);
+            transform: rotate(25deg); transition: 0.5s;
+            animation: sweep 4s infinite;
+        }
+
+        @keyframes sweep {
+            0% { left: -60%; }
+            20% { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        .btn-flash:hover {
+            transform: scale(1.05);
+            background: #fff; color: var(--primary-red);
+            box-shadow: 0 0 40px var(--primary-red);
+        }
+
+        /* ===== SCROLLBAR MODERNA ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-red); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .side-bar { width: 10px; }
+            main { padding: 40px 25px; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="side-bar side-left"></div>
+    <div class="side-bar side-right"></div>
+    
+    <main>
+        </main>
+</body>

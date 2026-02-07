@@ -1,0 +1,177 @@
+<footer class="pc-flash-footer">
+    <div class="footer-container">
+        
+        <div class="footer-section bio">
+            <h2 class="footer-logo orbitron">PC <span class="highlight">Flash</span></h2>
+            <p class="footer-description">
+                Expertos en hardware de alto rendimiento y soluciones tecnológicas en Loja. Diseñamos setups que desafían los límites de la potencia.
+            </p>
+            <div class="social-grid">
+                <a href="https://www.facebook.com/share/1H9NRVhFwa/" target="_blank" class="social-icon-pro"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/pcflash06?igsh=aHE2aXJuYnBmZXJw" target="_blank" class="social-icon-pro"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:pcflash.technology@gmail.com" class="social-icon-pro"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-section links">
+            <h4 class="section-title">Explorar</h4>
+            <ul class="footer-nav">
+                <li><a href="/"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                <li><a href="/#productos"><i class="fas fa-chevron-right"></i> Catálogo Elite</a></li>
+                <li><a href="#ubicacion"><i class="fas fa-chevron-right"></i> Centro de Operaciones</a></li>
+                <li><a href="{% url 'carrito' %}"><i class="fas fa-chevron-right"></i> Mi Carrito</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section contact">
+            <h4 class="section-title">Contacto Directo</h4>
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <span>+593 97 888 8425</span>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Loja, Ecuador</span>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-clock"></i>
+                <span>Lun - Vie: 8AM - 8PM</span>
+                <span>Sab: 8AM - 1PM</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-line"></div>
+        <p>&copy; 2026 <span class="orbitron">PC FLASH</span> | Engineerd for Performance</p>
+    </div>
+
+    <style>
+        .pc-flash-footer {
+            background: #050505;
+            color: #ffffff;
+            padding: 80px 40px 30px 40px;
+            border-top: 2px solid #ff1a1a;
+            box-shadow: 0 -10px 30px rgba(255, 26, 26, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .orbitron { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff1a1a;
+        }
+        .footer-logo .highlight { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+        .footer-description {
+            color: #888;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: -10px;
+            width: 40px; height: 2px;
+            background: #ff1a1a;
+        }
+
+        /* Nav Links */
+        .footer-nav { list-style: none; padding: 0; }
+        .footer-nav li { margin-bottom: 12px; }
+        .footer-nav a {
+            color: #666;
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .footer-nav a i { font-size: 0.7rem; color: #ff1a1a; opacity: 0; transition: 0.3s; }
+        .footer-nav a:hover { color: #fff; transform: translateX(5px); }
+        .footer-nav a:hover i { opacity: 1; }
+
+        /* Contact Cards */
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+        .contact-card:hover {
+            background: rgba(255, 26, 26, 0.05);
+            border-color: #ff1a1a;
+        }
+        .contact-card i { color: #ff1a1a; font-size: 1.1rem; }
+        .contact-card span { color: #aaa; font-size: 0.85rem; }
+
+        /* Social Icons */
+        .social-grid { display: flex; gap: 12px; }
+        .social-icon-pro {
+            width: 45px; height: 45px;
+            background: #111;
+            border: 1px solid #222;
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+        .social-icon-pro:hover {
+            background: #ff1a1a;
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(255, 26, 26, 0.3);
+            border-color: #ff4d4d;
+        }
+
+        /* Bottom */
+        .footer-bottom {
+            margin-top: 60px;
+            text-align: center;
+        }
+        .footer-line {
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, #222, transparent);
+            margin-bottom: 25px;
+        }
+        .footer-bottom p { color: #444; font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .footer-container { grid-template-columns: 1fr 1fr; }
+            .bio { grid-column: span 2; }
+        }
+        @media (max-width: 600px) {
+            .footer-container { grid-template-columns: 1fr; }
+            .bio { grid-column: span 1; }
+            .pc-flash-footer { padding: 50px 20px; }
+        }
+    </style>
+</footer>

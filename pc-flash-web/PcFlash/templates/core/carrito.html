@@ -1,0 +1,129 @@
+{% extends 'base/esquema.html' %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 60px auto; padding: 20px;">
+    <h2 class="orbitron" style="color: var(--primary-red); text-align: center; font-size: 2.5rem; margin-bottom: 40px; text-shadow: 0 0 15px var(--glow-red);">
+        <i class="fas fa-shopping-cart"></i> MI CARRITO FLASH
+    </h2>
+
+    <div style="background: var(--card-bg); border: 1px solid #222; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-top: 3px solid var(--primary-red);">
+        
+        <table style="width: 100%; border-collapse: collapse; color: white;">
+            <thead>
+                <tr style="border-bottom: 2px solid #333; color: var(--primary-red); text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: 0.9rem;">
+                    <th style="padding: 15px; text-align: left;">Producto</th>
+                    <th style="padding: 15px; text-align: center;">Cantidad</th>
+                    <th style="padding: 15px; text-align: right;">Subtotal</th>
+                    <th style="padding: 15px; text-align: right;">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if carrito_contenido %}
+                    {% for key, value in carrito_contenido.items %}
+                    <tr style="border-bottom: 1px solid #222; transition: all 0.3s;" 
+                        onmouseover="this.style.background='rgba(255, 26, 26, 0.03)'" 
+                        onmouseout="this.style.background='transparent'">
+                        
+                        <td style="padding: 20px 15px; display: flex; align-items: center; gap: 20px;">
+                            {% if value.imagen %}
+                                <img src="{{ value.imagen }}" 
+                                     alt="{{ value.nombre }}"
+                                     style="width: 80px; height: 80px; object-fit: cover; border-radius: 12px; border: 1px solid #333; box-shadow: 0 5px 10px rgba(0,0,0,0.3);">
+                            {% else %}
+                                <div style="width: 80px; height: 80px; background: #111; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px dashed #444; color: #444; font-size: 10px;">
+                                    NO IMG
+                                </div>
+                            {% endif %}
+                            
+                            <div>
+                                <div style="font-weight: bold; font-size: 1.1rem; color: #fff; margin-bottom: 5px;">{{ value.nombre }}</div>
+                                <div style="color: var(--text-dim); font-size: 0.85rem;">Ref: #{{ value.producto_id }}</div>
+                            </div>
+                        </td>
+
+                        <td style="padding: 15px; text-align: center;">
+                            <div style="display: inline-flex; align-items: center; background: #000; border-radius: 10px; border: 1px solid #333; padding: 5px;">
+                                <a href="{% url 'sub' value.producto_id %}" 
+                                   style="text-decoration: none; color: var(--primary-red); padding: 5px 12px; font-weight: bold; font-size: 1.2rem;">-</a>
+                                
+                                <span style="min-width: 30px; text-align: center; font-family: 'Orbitron', sans-serif; color: #fff;">
+                                    {{ value.cantidad }}
+                                </span>
+
+                                <a href="{% url 'add' value.producto_id %}" 
+                                   style="text-decoration: none; color: var(--primary-red); padding: 5px 12px; font-weight: bold; font-size: 1.2rem;">+</a>
+                            </div>
+                        </td>
+
+                        <td style="padding: 15px; text-align: right; font-family: 'Orbitron', sans-serif; color: var(--primary-red); font-weight: bold; font-size: 1.2rem;">
+                            ${{ value.precio }}
+                        </td>
+
+                        <td style="padding: 15px; text-align: right;">
+                            <a href="{% url 'del' value.producto_id %}" 
+                               style="color: #666; text-decoration: none; transition: 0.3s; font-size: 1.2rem;"
+                               onmouseover="this.style.color='#ff1a1a'"
+                               onmouseout="this.style.color='#666'">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="padding: 100px 15px; text-align: center;">
+                            <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #222; margin-bottom: 20px; display: block;"></i>
+                            <p style="color: var(--text-dim); font-size: 1.2rem; margin-bottom: 30px;">Tu inventario está vacío, soldado.</p>
+                            <a href="/#productos" class="btn-flash">REABASTECER AHORA</a>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        {% if carrito_contenido %}
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #222; gap: 20px;">
+            
+            <div>
+                <span style="color: var(--text-dim); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Inversión Total:</span>
+                <div style="color: #fff; font-size: 2.5rem; font-family: 'Orbitron', sans-serif; font-weight: bold; text-shadow: 0 0 10px rgba(255,255,255,0.1);">
+                    ${{ importe_total_carrito }}
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <a href="{% url 'cls' %}" style="color: #666; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#666'">
+                    VACIAR TODO
+                </a>
+                
+                <button id="btnWhatsapp" class="btn-flash" style="padding: 18px 40px; font-size: 1rem;"
+                        data-total="{{ importe_total_carrito }}"
+                        data-user="{% if user.is_authenticated %}{{ user.username }}{% else %}Cliente{% endif %}"
+                        data-pedido="{% for key, value in carrito_contenido.items %}• {{ value.nombre|escapejs }} (x{{ value.cantidad }})%0A{% endfor %}">
+                    <i class="fab fa-whatsapp"></i> FINALIZAR PEDIDO
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    document.getElementById('btnWhatsapp')?.addEventListener('click', function() {
+        const total = this.getAttribute('data-total');
+        const pedido = this.getAttribute('data-pedido');
+        const usuario = this.getAttribute('data-user');
+        
+        const saludo = "⚡ *PC FLASH - NUEVO PEDIDO* ⚡%0A%0A";
+        const cliente = "*Cliente:* " + usuario + "%0A%0A";
+        const detalle = "*Detalle:*%0A" + pedido;
+        const totalMsg = "%0A*TOTAL:* $" + total + "%0A%0A_Favor confirmar disponibilidad para pago._";
+        
+        const mensajeCompleto = saludo + cliente + detalle + totalMsg;
+        const telefono = "593978888425"; 
+        const url = "https://api.whatsapp.com/send?phone=" + telefono + "&text=" + mensajeCompleto;
+        
+        window.open(url, '_blank');
+    });
+</script>
+{% endblock %}

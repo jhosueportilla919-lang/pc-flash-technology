@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Flash | High Performance Tech</title>
+    
+    {% include 'base/styles.html' %}
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES DE DISEÑO ===== */
+        :root {
+            --primary-red: #ff1a1a;
+            --accent-red: #ff4d4d;
+            --bg-dark: #050505;
+            --sidebar-width: 50px;
+        }
+
+        /* ===== LAYOUT & FONDO TECH ===== */
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            /* Patrón de rejilla técnica */
+            background-image: 
+                radial-gradient(circle at center, rgba(255, 26, 26, 0.03) 0%, transparent 70%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            opacity: 0; /* Para el efecto de entrada */
+        }
+
+        /* ===== FRANJAS LATERALES PRO ===== */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+            z-index: 100;
+            box-shadow: 0 0 40px rgba(0,0,0,0.9);
+        }
+
+        body::before { 
+            left: 0; 
+            border-right: 2px solid #1a1a1a; 
+            box-shadow: 2px 0 15px rgba(255, 26, 26, 0.1); 
+        }
+        
+        body::after { 
+            right: 0; 
+            border-left: 2px solid #1a1a1a; 
+            box-shadow: -2px 0 15px rgba(255, 26, 26, 0.1);
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        main {
+            flex: 1;
+            padding: 40px calc(var(--sidebar-width) + 40px);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== ALERTAS GLASSMORPHISM ===== */
+        .messages-container {
+            position: fixed;
+            top: 100px;
+            right: calc(var(--sidebar-width) + 20px);
+            z-index: 10000;
+            width: 320px;
+        }
+
+        .alert {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            animation: alertSlideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .alert-success { border-left: 4px solid #2ecc71; }
+        .alert-error, .alert-danger { border-left: 4px solid var(--primary-red); }
+
+        @keyframes alertSlideIn {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== SCROLLBAR PERSONALIZADA ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { 
+            background: #222; 
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-red); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root { --sidebar-width: 10px; }
+            main { padding: 30px 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'base/header.html' %}
+
+    <div class="messages-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <div class="alert-icon">
+                        {% if message.tags == 'success' %}
+                            <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                        {% elif message.tags == 'error' or message.tags == 'danger' %}
+                            <i class="fas fa-bolt" style="color: var(--primary-red);"></i>
+                        {% else %}
+                            <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                        {% endif %}
+                    </div>
+                    <div class="alert-text" style="font-size: 0.9rem; font-weight: 500;">
+                        {{ message }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <main id="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include 'base/footer.html' %}
+
+    <script>
+        // Entrada suave con deslizamiento
+        window.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const main = document.getElementById('main-content');
+            
+            body.style.transition = "opacity 0.8s ease-out";
+            body.style.opacity = 1;
+            
+            main.style.transform = "translateY(20px)";
+            main.style.transition = "transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)";
+            
+            requestAnimationFrame(() => {
+                main.style.transform = "translateY(0)";
+            });
+        });
+
+        // Auto-eliminar alertas con efecto fade out suave
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.transition = "all 0.6s ease";
+                alert.style.opacity = "0";
+                alert.style.transform = "translateX(20px)";
+                setTimeout(() => alert.remove(), 600);
+            });
+        }, 4000);
+    </script>
+
+</body>
+</html>

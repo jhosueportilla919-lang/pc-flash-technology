@@ -1,0 +1,682 @@
+{% extends 'base/esquema.html' %}
+
+{% block content %}
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .main-content {
+        flex: 1 0 auto;
+    }
+
+    footer {
+        flex-shrink: 0;     
+    }
+</style>
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>PC Flash - Inicio</title>
+</head>
+
+<section class="hero" style="
+    padding: 60px 20px 40px 20px; /* Ajustado para mejor flujo */
+    text-align: center; 
+    background: radial-gradient(circle at top right, #fdfdfd, #f2f2f2); 
+    position: relative; 
+    overflow: hidden;
+    margin-bottom: 0; /* ELIMINA LA SEPARACIÓN CON LA SIGUIENTE SECCIÓN */
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Línea sutil de transición */
+">
+    
+    <div style="position: absolute; top: -10%; left: -5%; width: 300px; height: 300px; background: rgba(177, 18, 23, 0.03); border-radius: 50%; filter: blur(80px);"></div>
+    <div style="position: absolute; bottom: -10%; right: -5%; width: 250px; height: 250px; background: rgba(192, 192, 192, 0.2); border-radius: 50%; filter: blur(60px);"></div>
+
+    <div style="
+        position: relative;
+        background-color: #ffffff; 
+        border: 1px solid rgba(192, 192, 192, 0.3); 
+        padding: 40px 20px; /* Aumentado para que el cuadro respire */
+        border-radius: 24px; 
+        box-shadow: 0 15px 35px rgba(0,0,0,0.03); 
+        max-width: 1000px; 
+        margin: 0 auto;
+        z-index: 1;">
+        
+        <span class="orbitron" style="
+            background: rgba(177, 18, 23, 0.08); 
+            color: #b11217; 
+            padding: 6px 18px; 
+            border-radius: 50px; 
+            font-size: 0.75rem; 
+            font-weight: bold; 
+            letter-spacing: 2px; 
+            display: inline-block; 
+            margin-bottom: 20px;
+            border: 1px solid rgba(177, 18, 23, 0.15);">
+            LOJA - ECUADOR
+        </span>
+
+        <h2 class="orbitron" style="
+            font-size: clamp(2em, 4vw, 3.5em); 
+            margin-bottom: 15px; 
+            color: #1a1a1a; 
+            font-weight: 800; 
+            line-height: 1.1;
+            text-transform: uppercase;">
+            Bienvenidos a <span style="color: #b11217; text-shadow: 2px 2px 0px rgba(177, 18, 23, 0.1);">PC Flash</span>
+        </h2>
+        
+        <div style="width: 50px; height: 3px; background: #b11217; margin: 0 auto 25px auto; border-radius: 2px;"></div>
+
+        <p style="
+            font-size: 1.1em; 
+            margin-bottom: 35px; 
+            line-height: 1.6; 
+            color: #555; 
+            max-width: 650px; 
+            margin-left: auto; 
+            margin-right: auto;">
+            Elevamos tu experiencia digital con **tecnología de vanguardia**, asesoría experta y el respaldo técnico que tu productividad merece.
+        </p>
+        
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="#productos" class="btn-flash" style="padding: 15px 35px; text-decoration: none; font-size: 0.9em; border-radius: 8px;">
+                EXPLORAR CATÁLOGO
+            </a>
+
+            <a href="{% url 'contacto' %}" 
+               style="
+                background: transparent; 
+                color: #1a1a1a; 
+                padding: 15px 35px; 
+                border-radius: 8px; 
+                text-decoration: none; 
+                font-weight: bold; 
+                font-size: 0.9em; 
+                border: 2px solid #ddd;
+                font-family: 'Orbitron', sans-serif;
+                transition: 0.3s;
+                display: inline-block;"
+                onmouseover="this.style.background='#1a1a1a'; this.style.color='#fff'; this.style.borderColor='#1a1a1a';"
+                onmouseout="this.style.background='transparent'; this.style.color='#1a1a1a'; this.style.borderColor='#ddd';"
+            >
+                SOPORTE TÉCNICO
+            </a>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; justify-content: center; gap: 20px; color: #000; font-size: 0.75rem; border-top: 1px solid #f0f0f0; padding-top: 25px; font-family: 'Orbitron', sans-serif;">
+            <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-shield-alt" style="color: #b11217;"></i> GARANTÍA REAL</span>
+            <span style="color: #555;">|</span>
+            <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-bolt" style="color: #b11217;"></i> ENTREGA RÁPIDA</span>
+            <span style="color: #555;">|</span>
+            <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-gem" style="color: #b11217;"></i> PREMIUM</span>
+        </div>
+    </div>
+</section>
+
+<section style="text-align: center; padding: 40px 20px 80px 20px; background: #ddd; margin-top: 0; position: relative;">
+    
+    <div style="width: 100px; height: 1px; background: #eee; margin: 0 auto 40px auto;"></div>
+
+    <div style="
+        background: #ffffff; 
+        border: 1px solid rgba(0,0,0,0.08); 
+        border-radius: 24px; 
+        padding: 60px 40px; 
+        max-width: 1000px; 
+        margin: 0 auto; 
+        box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        position: relative;
+        overflow: hidden;
+    ">
+        
+        <div style="position: absolute; top: -20px; right: -20px; width: 120px; height: 120px; background: rgba(177, 18, 23, 0.03); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: 10px; left: 10px; width: 5px; height: 50px; background: var(--primary-red); opacity: 0.2; border-radius: 10px;"></div>
+
+        <div style="color: #b11217; font-size: 2.5em; margin-bottom: 20px;">
+            <i class="fas fa-rocket"></i>
+        </div>
+
+        <h2 class="orbitron" style="
+            font-size: clamp(1.8em, 4vw, 2.8em); 
+            margin-bottom: 20px; 
+            color: #1a1a1a; 
+            font-weight: 800; 
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        ">
+            Únete a la comunidad <span style="color: #b11217;">PC Flash</span>
+        </h2>
+
+        <p style="
+            color: #666; 
+            font-size: 1.1em; 
+            margin-bottom: 40px; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto;
+            line-height: 1.6;
+        ">
+            Forma parte de la élite tecnológica. Obtén acceso a lanzamientos anticipados, precios de distribuidor y soporte técnico prioritario.
+        </p>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+            
+            <a href="{% url 'login' %}" class="btn-flash" style="
+                padding: 18px 50px;
+                text-decoration: none;
+                font-size: 1rem;
+                letter-spacing: 2px;
+                border-radius: 8px;
+            ">
+                INICIAR MI CUENTA
+            </a>
+
+            <p style="font-size: 0.9rem; color: #999; font-family: 'Orbitron', sans-serif;">
+                ¿AÚN NO TIENES CUENTA? 
+                <a href="{% url 'registro' %}" style="color: #b11217; font-weight: bold; text-decoration: none; margin-left: 5px; border-bottom: 1px solid #b11217;">
+                    REGÍSTRATE AQUÍ
+                </a>
+            </p>
+        </div>
+
+        <div style="
+            margin-top: 50px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 20px; 
+            border-top: 1px solid #f5f5f5; 
+            padding-top: 40px;
+        ">
+            <div style="padding: 10px;">
+                <div style="color: #b11217; font-size: 1.2em; margin-bottom: 10px;"><i class="fas fa-tag"></i></div>
+                <div class="orbitron" style="font-weight: bold; color: #333; font-size: 0.7rem; letter-spacing: 1px;">OFERTAS_VIP</div>
+            </div>
+            <div style="padding: 10px;">
+                <div style="color: #b11217; font-size: 1.2em; margin-bottom: 10px;"><i class="fas fa-tools"></i></div>
+                <div class="orbitron" style="font-weight: bold; color: #333; font-size: 0.7rem; letter-spacing: 1px;">SOPORTE_PRO</div>
+            </div>
+            <div style="padding: 10px;">
+                <div style="color: #b11217; font-size: 1.2em; margin-bottom: 10px;"><i class="fas fa-box-open"></i></div>
+                <div class="orbitron" style="font-weight: bold; color: #333; font-size: 0.7rem; letter-spacing: 1px;">RASTREO_REAL</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="productos" style="padding: 80px 20px; background-color: #f4f4f4; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    
+    <div style="
+        max-width: 1200px; 
+        margin: 0 auto; 
+        background: #ffffff; 
+        padding: 60px 40px; 
+        border-radius: 40px; 
+        box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        border: 1px solid rgba(0,0,0,0.02);
+    ">
+        
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 class="orbitron" style="color: #1a1a1a; font-size: clamp(2em, 4vw, 2.5em); font-weight: 800; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                Nuestras <span style="color: #b11217;">Soluciones</span>
+            </h2>
+            <div style="width: 60px; height: 4px; background: #b11217; margin: 0 auto; border-radius: 10px;"></div>
+            <p style="color: #777; margin-top: 15px; font-size: 1.1em;">Tecnología de alto rendimiento a tu alcance</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+            
+            <div style="background: #fdfdfd; border-radius: 25px; overflow: hidden; border: 1px solid #eee; transition: all 0.4s ease;"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.1)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                <div style="height: 200px; overflow: hidden;">
+                    <img src="https://i.postimg.cc/d0wQNqWG/Whats-App-Image-2026-02-05-at-8-48-05-AM.jpg" alt="PC" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px;">
+                    <h4 class="orbitron" style="font-size: 1.1em; color: #1a1a1a; margin-bottom: 10px;">COMPUTADORAS & WORKSTATIONS</h4>
+                    <p style="color: #666; font-size: 0.9em; line-height: 1.6;">Equipos armados a medida para trabajo, estudio, empresas y uso avanzado, con componentes de alto nivel.</p>
+                    <a href="#" style="color: #b11217; text-decoration: none; font-weight: bold; font-size: 0.8em; letter-spacing: 1px;">VER EQUIPOS →</a>
+                </div>
+            </div>
+
+            <div style="background: #fdfdfd; border-radius: 25px; overflow: hidden; border: 1px solid #eee; transition: all 0.4s ease;"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.1)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                <div style="height: 200px; overflow: hidden;">
+                    <img src="https://i.postimg.cc/KcrNCQvP/Whats-App-Image-2026-02-05-at-8-43-15-AM.jpg" alt="Periféricos" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px;">
+                    <h4 class="orbitron" style="font-size: 1.1em; color: #1a1a1a; margin-bottom: 10px;">ACCESORIOS & PERIFÉRICOS</h4>
+                    <p style="color: #666; font-size: 0.9em; line-height: 1.6;">Teclados, mouse, audio y accesorios seleccionados para comodidad, precisión y durabilidad.</p>
+                    <a href="#" style="color: #b11217; text-decoration: none; font-weight: bold; font-size: 0.8em; letter-spacing: 1px;">VER ACCESORIOS →</a>
+                </div>
+            </div>
+
+            <div style="background: #fdfdfd; border-radius: 25px; overflow: hidden; border: 1px solid #eee; transition: all 0.4s ease;"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.1)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                <div style="height: 200px; overflow: hidden;">
+                    <img src="https://i.postimg.cc/YSCKmjDH/Whats-App-Image-2026-02-05-at-8-40-01-AM.jpg" alt="Soporte" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px;">
+                    <h4 class="orbitron" style="font-size: 1.1em; color: #1a1a1a; margin-bottom: 10px;">SOPORTE & MANTENIMIENTO</h4>
+                    <p style="color: #666; font-size: 0.9em; line-height: 1.6;">Diagnóstico, reparación y optimización profesional para equipos personales y empresariales.</p>
+                    <a href="#" style="color: #b11217; text-decoration: none; font-weight: bold; font-size: 0.8em; letter-spacing: 1px;">SOLICITAR SERVICIO →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="{% url 'tienda' %}" class="btn-flash" style="padding: 18px 45px; text-decoration: none; font-size: 0.9rem; border-radius: 15px; display: inline-flex; align-items: center; gap: 15px; font-weight: 700; background: #b11217; color: #fff;">
+                INGRESAR A LA TIENDA VIRTUAL
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+        </div>
+
+    </div> </section>
+
+<section id="why-us" style="padding: 100px 20px; background-color: #ddd; text-align: center; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+    <div style="
+        max-width: 1200px; 
+        margin: 0 auto; 
+        background: #ffffff; 
+        padding: 70px 40px; 
+        border-radius: 40px; 
+        box-shadow: 0 25px 60px rgba(0,0,0,0.06);
+        border: 1px solid rgba(0,0,0,0.03);
+    ">
+        
+        <div style="margin-bottom: 60px;">
+            <span class="orbitron" style="color: #b11217; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8em; display: block; margin-bottom: 10px;">Tu confianza es nuestra prioridad</span>
+            <h3 class="orbitron" style="color: #1a1a1a; font-size: clamp(1.8em, 4vw, 2.8em); margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -1px;">
+                ¿Por Qué Elegir <span style="color: #b11217;">PC Flash</span>?
+            </h3>
+            <div style="width: 60px; height: 4px; background: #b11217; margin: 20px auto; border-radius: 10px;"></div>
+            <p style="color: #666; max-width: 700px; margin: 0 auto; font-size: 1.1em; line-height: 1.6;">
+                Combinamos pasión por la tecnología con un compromiso inquebrantable hacia la calidad y el rendimiento extremo.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px;">
+            
+            <div style="background: #fdfdfd; padding: 45px 30px; border-radius: 30px; border: 1px solid #f0f0f0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
+                 onmouseover="this.style.transform='translateY(-12px)'; this.style.borderColor='#b11217'; this.style.boxShadow='0 20px 40px rgba(177, 18, 23, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#f0f0f0'; this.style.boxShadow='none';">
+                <div style="background: linear-gradient(135deg, rgba(177, 18, 23, 0.1) 0%, rgba(177, 18, 23, 0.02) 100%); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <i class="fas fa-handshake" style="color: #b11217; font-size: 2em;"></i>
+                </div>
+                <h4 class="orbitron" style="color: #1a1a1a; font-size: 1.15em; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">COMERCIO JUSTO</h4>
+                <p style="color: #666; line-height: 1.7; font-size: 0.95em; margin: 0;">
+                    Transparencia total. Sin costos ocultos, solo honestidad técnica en cada componente seleccionado.
+                </p>
+            </div>
+            
+            <div style="background: #fdfdfd; padding: 45px 30px; border-radius: 30px; border: 1px solid #f0f0f0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
+                 onmouseover="this.style.transform='translateY(-12px)'; this.style.borderColor='#b11217'; this.style.boxShadow='0 20px 40px rgba(177, 18, 23, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#f0f0f0'; this.style.boxShadow='none';">
+                <div style="background: linear-gradient(135deg, rgba(177, 18, 23, 0.1) 0%, rgba(177, 18, 23, 0.02) 100%); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <i class="fas fa-microchip" style="color: #b11217; font-size: 2em;"></i>
+                </div>
+                <h4 class="orbitron" style="color: #1a1a1a; font-size: 1.15em; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">INNOVACIÓN</h4>
+                <p style="color: #666; line-height: 1.7; font-size: 0.95em; margin: 0;">
+                    Ensamblajes de vanguardia, optimizando el flujo de aire y el rendimiento máximo de tu hardware.
+                </p>
+            </div>
+            
+            <div style="background: #fdfdfd; padding: 45px 30px; border-radius: 30px; border: 1px solid #f0f0f0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);"
+                 onmouseover="this.style.transform='translateY(-12px)'; this.style.borderColor='#b11217'; this.style.boxShadow='0 20px 40px rgba(177, 18, 23, 0.08)';"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#f0f0f0'; this.style.boxShadow='none';">
+                <div style="background: linear-gradient(135deg, rgba(177, 18, 23, 0.1) 0%, rgba(177, 18, 23, 0.02) 100%); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                    <i class="fas fa-user-shield" style="color: #b11217; font-size: 2em;"></i>
+                </div>
+                <h4 class="orbitron" style="color: #1a1a1a; font-size: 1.15em; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">SOPORTE ELITE</h4>
+                <p style="color: #666; line-height: 1.7; font-size: 0.95em; margin: 0;">
+                    Garantía directa y técnicos certificados listos para resolver cualquier reto en tiempo récord.
+                </p>
+            </div>
+        </div>
+
+        <div style="
+            padding: 35px; 
+            background: #1a1a1a; 
+            border-radius: 25px; 
+            display: inline-flex; 
+            flex-wrap: wrap; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 50px; 
+            color: white; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-bottom: 4px solid #b11217;
+        ">
+            <div style="text-align: center;">
+                <span class="orbitron" style="display: block; font-size: 2.2em; font-weight: 800; color: #fff; line-height: 1;">100%</span>
+                <span style="font-size: 0.7em; color: #b11217; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Garantía Total</span>
+            </div>
+            
+            <div style="width: 1px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 2px;"></div>
+            
+            <div style="text-align: center;">
+                <span class="orbitron" style="display: block; font-size: 2.2em; font-weight: 800; color: #fff; line-height: 1;">+500</span>
+                <span style="font-size: 0.7em; color: #b11217; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Clientes Satisfechos</span>
+            </div>
+            
+            <div style="width: 1px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 2px;"></div>
+            
+            <div style="text-align: center;">
+                <span class="orbitron" style="display: block; font-size: 2.2em; font-weight: 800; color: #fff; line-height: 1;">24/7</span>
+                <span style="font-size: 0.7em; color: #b11217; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Asesoría</span>
+            </div>
+        </div>
+
+    </div> 
+</section>
+
+<section id="testimonios" style="padding: 100px 20px; background-color: #f9f9f9; text-align: center; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+    <div style="
+        max-width: 1240px; 
+        margin: 0 auto; 
+        background: #ffffff; 
+        padding: 80px 40px; 
+        border-radius: 40px; 
+        box-shadow: 0 30px 70px rgba(0,0,0,0.05);
+        border: 1px solid rgba(0,0,0,0.02);
+    ">
+        
+        <div style="margin-bottom: 70px;">
+            <span class="orbitron" style="color: #b11217; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8em; display: block; margin-bottom: 12px;">Comunidad Satisfecha</span>
+            <h3 class="orbitron" style="color: #1a1a1a; font-size: clamp(2em, 5vw, 2.8em); font-weight: 850; margin: 0; text-transform: uppercase;">
+                Experiencias <span style="color: #b11217;">PC Flash</span>
+            </h3>
+            <div style="width: 50px; height: 3px; background: #b11217; margin: 20px auto; border-radius: 10px;"></div>
+            <p style="color: #666; font-size: 1.15em; max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                La voz de nuestros clientes es el motor que impulsa nuestra búsqueda por la excelencia técnica.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+
+            <div style="background: #ffffff; border-radius: 25px; padding: 45px 35px; position: relative; border: 1px solid #f0f0f0; transition: all 0.4s ease;"
+                 onmouseover="this.style.boxShadow='0 20px 40px rgba(0,0,0,0.06)'; this.style.borderColor='#b11217';"
+                 onmouseout="this.style.boxShadow='none'; this.style.borderColor='#f0f0f0';">
+                
+                <div style="position: absolute; top: -15px; right: 40px; background: #b11217; color: white; width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8em; font-family: 'Georgia', serif; box-shadow: 0 10px 20px rgba(177, 18, 23, 0.2);">“</div>
+                
+                <div style="color: #ffb400; font-size: 1em; margin-bottom: 20px; text-align: left; letter-spacing: 2px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                
+                <p style="color: #444; font-style: normal; font-size: 1.05em; line-height: 1.8; margin-bottom: 30px; text-align: left; min-height: 80px;">
+                    "Excelente servicio y productos de primera. Mi nueva **PC Gamer** es una auténtica bestia en rendimiento. Totalmente recomendados por su transparencia."
+                </p>
+                
+                <div style="display: flex; align-items: center; gap: 15px; text-align: left; border-top: 1px solid #f5f5f5; padding-top: 25px;">
+                    <div style="width: 55px; height: 55px; background: linear-gradient(135deg, #1a1a1a, #333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; border: 2px solid #b11217; font-size: 0.9em;">CB</div>
+                    <div>
+                        <h5 class="orbitron" style="margin: 0; color: #1a1a1a; font-size: 1em; font-weight: 700;">CAMILO B.</h5>
+                        <span style="color: #b11217; font-size: 0.75em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Gamer Entusiasta</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #ffffff; border-radius: 25px; padding: 45px 35px; position: relative; border: 1px solid #f0f0f0; transition: all 0.4s ease;"
+                 onmouseover="this.style.boxShadow='0 20px 40px rgba(0,0,0,0.06)'; this.style.borderColor='#b11217';"
+                 onmouseout="this.style.boxShadow='none'; this.style.borderColor='#f0f0f0';">
+                
+                <div style="position: absolute; top: -15px; right: 40px; background: #b11217; color: white; width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8em; font-family: 'Georgia', serif; box-shadow: 0 10px 20px rgba(177, 18, 23, 0.2);">“</div>
+                
+                <div style="color: #ffb400; font-size: 1em; margin-bottom: 20px; text-align: left; letter-spacing: 2px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                
+                <p style="color: #444; font-style: normal; font-size: 1.05em; line-height: 1.8; margin-bottom: 30px; text-align: left; min-height: 80px;">
+                    "Repararon mi laptop en **tiempo récord** y con un presupuesto muy justo. Se nota la honestidad técnica desde el primer momento."
+                </p>
+                
+                <div style="display: flex; align-items: center; gap: 15px; text-align: left; border-top: 1px solid #f5f5f5; padding-top: 25px;">
+                    <div style="width: 55px; height: 55px; background: linear-gradient(135deg, #1a1a1a, #333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; border: 2px solid #b11217; font-size: 0.9em;">CQ</div>
+                    <div>
+                        <h5 class="orbitron" style="margin: 0; color: #1a1a1a; font-size: 1em; font-weight: 700;">CARLOS Q.</h5>
+                        <span style="color: #b11217; font-size: 0.75em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Estudiante</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #ffffff; border-radius: 25px; padding: 45px 35px; position: relative; border: 1px solid #f0f0f0; transition: all 0.4s ease;"
+                 onmouseover="this.style.boxShadow='0 20px 40px rgba(0,0,0,0.06)'; this.style.borderColor='#b11217';"
+                 onmouseout="this.style.boxShadow='none'; this.style.borderColor='#f0f0f0';">
+                
+                <div style="position: absolute; top: -15px; right: 40px; background: #b11217; color: white; width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8em; font-family: 'Georgia', serif; box-shadow: 0 10px 20px rgba(177, 18, 23, 0.2);">“</div>
+                
+                <div style="color: #ffb400; font-size: 1em; margin-bottom: 20px; text-align: left; letter-spacing: 2px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                
+                <p style="color: #444; font-style: normal; font-size: 1.05em; line-height: 1.8; margin-bottom: 30px; text-align: left; min-height: 80px;">
+                    "Atención impecable. Compré periféricos y la asesoría fue clave para elegir lo mejor. Mi setup ahora está a otro nivel."
+                </p>
+                
+                <div style="display: flex; align-items: center; gap: 15px; text-align: left; border-top: 1px solid #f5f5f5; padding-top: 25px;">
+                    <div style="width: 55px; height: 55px; background: linear-gradient(135deg, #1a1a1a, #333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; border: 2px solid #b11217; font-size: 0.9em;">SP</div>
+                    <div>
+                        <h5 class="orbitron" style="margin: 0; color: #1a1a1a; font-size: 1em; font-weight: 700;">SNAYDER P.</h5>
+                        <span style="color: #b11217; font-size: 0.75em; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">Profesional</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 60px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <div style="height: 1px; width: 50px; background: #eee;"></div>
+            <p style="font-size: 0.9em; color: #888; margin: 0; letter-spacing: 1px;">
+                <i class="fas fa-user-check" style="color:#b11217; margin-right:5px;"></i>
+                Calidad y servicio que definen a <strong>PC FLASH</strong>
+            </p>
+            <div style="height: 1px; width: 50px; background: #eee;"></div>
+        </div>
+
+    </div> 
+</section>
+
+<section id="info" style="padding: 100px 20px; background-color: #ddd; text-align: center; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    
+    <div style="
+        background-color: #ffffff; 
+        border-radius: 40px; 
+        padding: 80px 50px; 
+        max-width: 1100px; 
+        margin: 0 auto; 
+        position: relative;
+        box-shadow: 0 30px 70px rgba(0,0,0,0.04);
+        border: 1px solid rgba(0,0,0,0.03);
+        overflow: hidden;
+    ">
+        <div style="position: absolute; top: -20px; right: -20px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(177, 18, 23, 0.05) 0%, transparent 70%); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, transparent, #b11217, transparent);"></div>
+
+        <div style="margin-bottom: 40px;">
+            <span class="orbitron" style="color: #b11217; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; font-size: 0.85em; display: block; margin-bottom: 15px;">Liderazgo Tecnológico</span>
+            <h2 class="orbitron" style="font-size: clamp(2.2em, 5vw, 3.2em); color: #1a1a1a; margin: 0; font-weight: 900; letter-spacing: -1.5px; text-transform: uppercase;">
+                ¿Quiénes <span style="color: #b11217;">somos</span>?
+            </h2>
+            <div style="width: 80px; height: 4px; background: #b11217; margin: 25px auto; border-radius: 10px;"></div>
+        </div>
+
+        <div style="max-width: 850px; margin: 0 auto 50px;">
+            <p style="font-size: 1.2em; line-height: 2; color: #444; text-align: justify; text-align-last: center; font-weight: 400;">
+                Somos una organización líder en la ciudad de Loja, dedicada a la provisión de ecosistemas tecnológicos de alto rendimiento. En <strong style="color: #b11217;">PC Flash</strong>, operamos bajo los más rigurosos estándares de excelencia y legalidad, especializándonos en hardware de vanguardia que potencia el talento de profesionales, creativos y gamers. No solo ensamblamos máquinas; diseñamos el motor de tu futuro digital.
+            </p>
+        </div>
+
+        <a href="{% url 'nosotros' %}" 
+           class="orbitron"
+           style="
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 22px 50px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1em;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid transparent;
+        "
+        onmouseover="this.style.background='#b11217'; this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(177, 18, 23, 0.3)';" 
+        onmouseout="this.style.background='#1a1a1a'; this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 35px rgba(0,0,0,0.15)';"
+        >
+            Descubre nuestra historia
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+
+        <div style="margin-top: 40px; color: #aaa; font-size: 0.85em; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="fas fa-map-marker-alt" style="color: #b11217;"></i>
+            <span style="letter-spacing: 1px; text-transform: uppercase;">Orgullosamente Lojanos</span>
+        </div>
+
+    </div>
+</section>
+
+<div style="background-color: #fcfcfc; padding: 40px 20px 0 20px; font-family: 'Segoe UI', Roboto, sans-serif;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto;">
+
+        <section id="ubicacion" style="flex: 1; min-width: 320px; max-width: 550px; display: flex;">
+            <div style="background-color: #ffffff; border-radius: 20px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); width: 100%; display: flex; flex-direction: column; border: 1px solid #eee;">
+                
+                <div style="text-align: left; margin-bottom: 20px;">
+                    <h3 style="color: #1a1a1a; font-size: 1.8em; font-weight: 850; margin: 0; text-transform: uppercase; letter-spacing: -0.5px;">Visítanos</h3>
+                    <div style="width: 40px; height: 3px; background: #b11217; margin-top: 8px; border-radius: 5px;"></div>
+                </div>
+                
+                <div style="background: #fafafa; padding: 15px 20px; border-radius: 15px; border-left: 4px solid #b11217; margin-bottom: 20px;">
+                    <p style="color: #333; font-size: 0.95em; margin: 0 0 10px 0;">
+                        <strong>📍 Dirección:</strong> San Sebastián, Lourdes 160-21 y Bernardo Valdivieso 110108 Loja.
+                    </p>
+                    <div style="display: flex; justify-content:建设; gap: 15px; font-size: 0.85em; color: #555;">
+                        <span><strong>L-V:</strong> <span style="color: #b11217; font-weight: bold;">08:00–20:00</span></span>
+                        <span><strong>Sáb:</strong> <span style="color: #b11217; font-weight: bold;">08:00–13:00</span></span>
+                    </div>
+                </div>
+
+                <div style="flex-grow: 1; min-height: 220px; border-radius: 15px; overflow: hidden; border: 1px solid #ddd;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.0873707690444!2d-79.20302272502477!3d-4.002459895971268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cb398038f971f3%3A0x6ecf9445b5584071!2sPCFLASH%20TECHNOLOGY!5e0!3m2!1ses-419!2sec!4v1770419963751!5m2!1ses-419!2sec" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: contrast(1.1);" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <style>
+    
+    #contacto, #ubicacion, footer {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        display: block; 
+    }
+    
+    .contact-container-wrapper { 
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+</style>
+        <section id="contacto" style="flex: 1; min-width: 320px; max-width: 550px; display: flex;">
+            <div style="background-color: #ffffff; border-radius: 20px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); width: 100%; display: flex; flex-direction: column; border: 1px solid #eee;">
+                
+                <div style="text-align: left; margin-bottom: 20px;">
+                    <h3 style="color: #1a1a1a; font-size: 1.8em; font-weight: 850; margin: 0; text-transform: uppercase; letter-spacing: -0.5px;">Escríbenos</h3>
+                    <div style="width: 40px; height: 3px; background: #b11217; margin-top: 8px; border-radius: 5px;"></div>
+                </div>
+
+                <form onsubmit="enviarMensaje(event)" style="display: flex; flex-direction: column; gap: 12px; flex-grow: 1;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="text" placeholder="Nombre" required style="background: #f8f9fa; border: 1px solid #e0e0e0; padding: 12px; border-radius: 10px; font-size: 0.9em;">
+                        <input type="email" placeholder="Email" required style="background: #f8f9fa; border: 1px solid #e0e0e0; padding: 12px; border-radius: 10px; font-size: 0.9em;">
+                    </div>
+
+                    <input type="text" placeholder="Asunto" required style="background: #f8f9fa; border: 1px solid #e0e0e0; padding: 12px; border-radius: 10px; font-size: 0.9em;">
+
+                    <textarea rows="3" placeholder="Tu mensaje..." required style="background: #f8f9fa; border: 1px solid #e0e0e0; padding: 12px; border-radius: 10px; font-size: 0.9em; resize: none; flex-grow: 1;"></textarea>
+
+                    <button type="submit" style="
+                        background: #b11217; 
+                        color: #ffffff; 
+                        border: none; 
+                        padding: 14px; 
+                        border-radius: 10px; 
+                        cursor: pointer; 
+                        font-weight: 800; 
+                        text-transform: uppercase; 
+                        font-size: 0.9em; 
+                        transition: 0.3s;
+                    "
+                    onmouseover="this.style.background='#1a1a1a';"
+                    onmouseout="this.style.background='#b11217';"
+                    >
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <div style="height: 40px;"></div>
+</div>
+
+</div>
+
+<script>
+    function actualizarInterfazUsuario() {
+        const userText = document.getElementById('user-text');
+        const userBtn = document.getElementById('user-btn');
+        const nombreGuardado = localStorage.getItem('usuarioNombre');
+
+        if (nombreGuardado && userText) {
+            userText.innerText = nombreGuardado;
+            if (userBtn) {
+                userBtn.style.background = "#b11217"; 
+                userBtn.style.boxShadow = "0 0 15px rgba(177, 18, 23, 0.5)";
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', actualizarInterfazUsuario);
+
+    function enviarMensaje(event) {
+        event.preventDefault();
+        alert("¡Gracias por contactarnos! Un asesor de PC Flash te responderá pronto.");
+        event.target.reset();
+    }
+</script>
+
+<script>
+    
+    if (window.performance && window.performance.navigation.type === 2) {
+        window.location.reload();
+    }
+</script>
+{% endblock %}

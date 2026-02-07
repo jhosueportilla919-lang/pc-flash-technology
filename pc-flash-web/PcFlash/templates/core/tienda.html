@@ -1,0 +1,210 @@
+{% extends 'base/esquema.html' %}
+
+{% block content %}
+<style>
+    /* Grid de Productos Industrial */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* Tarjeta Estilo Hardware Elite */
+    .product-card {
+        background: #0a0a0a;
+        border: 1px solid #1a1a1a;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .product-card:hover {
+        border-color: var(--primary-red);
+        box-shadow: 0 10px 30px rgba(177, 18, 23, 0.2);
+        transform: translateY(-8px);
+    }
+
+    /* Imagen de producto con marco de potencia */
+    .product-img-wrapper {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #000;
+        border-bottom: 3px solid #1a1a1a;
+        transition: 0.3s;
+    }
+
+    .product-card:hover .product-img-wrapper {
+        border-bottom-color: var(--primary-red);
+    }
+
+    .product-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* Para que el hardware se vea completo */
+    }
+
+    .price {
+        color: white;
+        font-size: 1.6rem;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: bold;
+        margin: 15px 0;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Contenedor de botones optimizado */
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .btn-details {
+        background: transparent;
+        color: #bbb;
+        border: 1px solid #333;
+        padding: 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .btn-details:hover {
+        color: white;
+        border-color: white;
+        background: rgba(255,255,255,0.05);
+    }
+
+    /* Botones de acción FLASH */
+    .btn-action-cart {
+        background: var(--primary-red);
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-action-cart:hover {
+        background: #e6121a;
+        box-shadow: 0 5px 15px rgba(177, 18, 23, 0.4);
+        transform: scale(1.02);
+    }
+
+    .btn-action-wa {
+        background: #128c7e;
+        color: white;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-action-wa:hover { background: #25d366; }
+
+    /* Estilo de deshabilitado */
+    .btn-disabled {
+        background: #1a1a1a !important;
+        color: #444 !important;
+        cursor: not-allowed;
+        border: 1px solid #222 !important;
+    }
+</style>
+
+<section style="padding: 100px 20px; background: var(--bg-dark); min-height: 85vh;">
+    
+    {% if messages %}
+    <div style="max-width: 1200px; margin: -20px auto 40px auto; padding: 0 20px;">
+        {% for message in messages %}
+            <div style="background: rgba(177, 18, 23, 0.1); border-left: 5px solid var(--primary-red); color: white; padding: 18px; border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 0.9rem;">
+                <i class="fas fa-bolt" style="color: var(--primary-red); margin-right: 10px;"></i> {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="text-align: center; margin-bottom: 60px;">
+        <h1 class="orbitron" style="color: white; font-size: 3rem; letter-spacing: 4px; margin-bottom: 10px;">
+            CATÁLOGO <span style="color: var(--primary-red);">HARDWARE</span>
+        </h1>
+        <div style="width: 60px; height: 4px; background: var(--primary-red); margin: 0 auto 20px;"></div>
+        <p style="color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Alto rendimiento garantizado por PC Flash</p>
+    </div>
+
+    <div class="product-grid">
+        {% for p in productos %}
+        <div class="product-card">
+            <div>
+                <div class="product-img-wrapper">
+                    {% if p.categoria and p.categoria.imagen %}
+                        <img src="{{ p.categoria.imagen.url }}" alt="{{ p.nombre }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x200/0a0a0a/ffffff?text=PC+FLASH+GEAR" alt="Sin imagen">
+                    {% endif %}
+                </div>
+
+                <h3 class="orbitron" style="color: white; margin: 20px 0 10px 0; font-size: 1.1rem; min-height: 2.5em; line-height: 1.2;">
+                    {{ p.nombre }}
+                </h3>
+                <p style="color: #666; font-size: 0.85rem; line-height: 1.4;">{{ p.descripcion|truncatechars:70 }}</p>
+            </div>
+
+            <div>
+                <p class="price">${{ p.precio }}</p>
+                <div class="btn-container">
+                    <a href="{% url 'detalles_producto' p.id %}" class="btn-details">ESPECIFICACIONES</a>
+                    
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'add' p.id %}" class="btn-action-cart">
+                            <i class="fas fa-shopping-cart"></i> AÑADIR AL CARRO
+                        </a>
+                        <a href="https://wa.me/593978888425?text=Consulta%20Stock:%20{{ p.nombre }}" class="btn-action-wa" target="_blank">
+                            <i class="fab fa-whatsapp"></i> CONSULTAR ASESOR
+                        </a>
+                    {% else %}
+                        <a href="{% url 'registro' %}" 
+                           onclick="alert('⚡ REQUERIDO: Inicia sesión para gestionar tu carrito.');" 
+                           class="btn-action-cart btn-disabled">
+                           INICIA SESIÓN
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div style="grid-column: 1/-1; text-align: center; color: var(--text-dim); padding: 80px;">
+            <i class="fas fa-box-open" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.2;"></i>
+            <h3 class="orbitron">SISTEMA SIN STOCK DISPONIBLE</h3>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<a href="https://api.whatsapp.com/send/?phone=%2B593978888425&text&type=phone_number&app_absent=0" 
+   style="position:fixed; bottom:30px; right:30px; width:60px; height:60px; z-index:1000; transition: 0.3s;" 
+   target="_blank" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" 
+         style="width: 100%; filter: drop-shadow(0 0 10px rgba(37, 211, 102, 0.4));">
+</a>
+{% endblock %}

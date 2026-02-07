@@ -1,0 +1,120 @@
+{% extends 'base/esquema.html' %}
+
+{% block content %}
+<style>
+    /* Estilización de los campos de Django para PC FLASH */
+    form p {
+        margin-bottom: 22px;
+        color: white;
+    }
+    
+    form p label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-dim);
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+        font-family: 'Orbitron', sans-serif;
+    }
+    
+    form p input {
+        width: 100%;
+        padding: 14px;
+        background: #000 !important;
+        border: 1px solid #222;
+        border-radius: 8px;
+        color: white !important;
+        outline: none;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+    
+    form p input:focus {
+        border-color: var(--primary-red);
+        box-shadow: 0 0 15px rgba(177, 18, 23, 0.3);
+        background: #050505 !important;
+    }
+
+    /* Mejora de visibilidad para textos de ayuda y errores */
+    .helptext {
+        display: block;
+        font-size: 0.75rem;
+        color: #bbb !important; 
+        margin-top: 8px;
+        margin-bottom: 10px;
+        line-height: 1.5;
+        font-style: italic;
+    }
+
+    form p ul, li {
+        list-style: none;
+        padding: 0;
+        margin: 5px 0;
+        color: #ddd !important;
+        font-size: 0.8rem;
+    }
+
+    ul.errorlist li {
+        color: var(--primary-red) !important;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+    }
+</style>
+
+<div class="login-card" style="max-width: 480px; margin: 80px auto; background: var(--card-bg); padding: 45px; border-radius: 20px; border: 1px solid #1a1a1a; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-top: 4px solid var(--primary-red);">
+    
+    <div style="text-align: center; margin-bottom: 35px;">
+        <div style="color: var(--primary-red); font-size: 2.5rem; margin-bottom: 10px;">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h2 class="orbitron" style="color: #fff; margin: 0; font-size: 1.8rem; letter-spacing: 2px;">
+            REGISTRO <span style="color: var(--primary-red);">PC FLASH</span>
+        </h2>
+        <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px;">Únete a la élite tecnológica</p>
+    </div>
+
+    {% if form.errors and not form.non_field_errors %}
+        <div style="background: rgba(177, 18, 23, 0.1); border: 1px solid var(--primary-red); color: #ff4d4d; padding: 15px; border-radius: 8px; margin-bottom: 25px; font-size: 0.85rem; text-align: center;">
+            <i class="fas fa-exclamation-circle"></i> <strong>ERROR:</strong> Revisa los requisitos de los campos.
+        </div>
+    {% endif %}
+
+    <form method="POST" novalidate id="registro-form">
+        {% csrf_token %}
+        
+        <div style="display: flex; flex-direction: column; color: white;">
+            {{ form.as_p }}
+        </div>
+
+        <button type="submit" class="btn-flash" style="width: 100%; padding: 16px; font-size: 1rem; margin-top: 25px; letter-spacing: 2px;">
+            CREAR CUENTA <i class="fas fa-chevron-right" style="margin-left: 10px;"></i>
+        </button>
+    </form>
+    
+    <div style="margin-top: 35px; padding-top: 25px; border-top: 1px solid #1a1a1a; text-align: center;">
+        <p style="color: #666; margin: 0; font-size: 0.85rem; text-transform: uppercase;">
+            ¿YA TIENES UN PERFIL? 
+            <a href="{% url 'login' %}" style="color: var(--primary-red); text-decoration: none; font-weight: bold; font-family: 'Orbitron', sans-serif; margin-left: 5px;">
+                LOG IN AQUÍ
+            </a>
+        </p>
+    </div>
+</div>
+
+<script>
+    // Persistencia del nombre de usuario para saludo personalizado
+    const registerForm = document.getElementById('registro-form');
+    if (registerForm) {
+        registerForm.onsubmit = function() {
+            const usernameInput = document.getElementById('id_username');
+            if (usernameInput && usernameInput.value) {
+                localStorage.setItem('usuarioNombre', usernameInput.value);
+            }
+        };
+    }
+</script>
+
+{% endblock %}
